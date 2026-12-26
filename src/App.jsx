@@ -1,9 +1,31 @@
 import { useEffect, useState } from 'react'
+import Filtres from './components/Filtres.jsx'
 import FormulaireTache from './components/FormulaireTache.jsx'
 import ListeTaches from './components/ListeTaches.jsx'
 import './App.css'
 
 const CLE_STOCKAGE = 'taches'
+
+const FILTRES = [
+  {
+    id: 'toutes',
+    libelle: 'Toutes',
+    messageVide: 'Aucune tâche pour le moment.',
+    garder: () => true,
+  },
+  {
+    id: 'a-faire',
+    libelle: 'À faire',
+    messageVide: 'Aucune tâche à faire.',
+    garder: (tache) => !tache.terminee,
+  },
+  {
+    id: 'terminees',
+    libelle: 'Terminées',
+    messageVide: 'Aucune tâche terminée.',
+    garder: (tache) => tache.terminee,
+  },
+]
 
 function chargerTaches() {
   try {
@@ -16,6 +38,7 @@ function chargerTaches() {
 
 function App() {
   const [taches, setTaches] = useState(chargerTaches)
+  const [filtreActif, setFiltreActif] = useState('toutes')
 
   useEffect(() => {
     try {
@@ -30,6 +53,8 @@ function App() {
       const id = Math.max(0, ...precedentes.map((tache) => tache.id)) + 1
       return [...precedentes, { id, texte, terminee: false }]
     })
+    // Une nouvelle tâche serait invisible dans « Terminées ».
+    if (filtreActif === 'terminees') setFiltreActif('toutes')
   }
 
   function basculerTache(id) {
@@ -45,13 +70,25 @@ function App() {
   }
 
   const restantes = taches.filter((tache) => !tache.terminee).length
+  const filtre = FILTRES.find(({ id }) => id === filtreActif)
+  const tachesVisibles = taches.filter(filtre.garder)
+  const messageVide =
+    taches.length === 0 ? FILTRES[0].messageVide : filtre.messageVide
 
   return (
     <main className="app">
       <h1>Mes tâches</h1>
       <FormulaireTache onAjouter={ajouterTache} />
+      {taches.length > 0 && (
+        <Filtres
+          filtres={FILTRES}
+          actif={filtreActif}
+          onChanger={setFiltreActif}
+        />
+      )}
       <ListeTaches
-        taches={taches}
+        taches={tachesVisibles}
+        messageVide={messageVide}
         onBasculer={basculerTache}
         onSupprimer={supprimerTache}
       />
