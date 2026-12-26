@@ -1,6 +1,6 @@
 # Mes tâches
 
-Petite liste de tâches en React avec Vite : ajouter des tâches, les cocher, et les retrouver après rechargement (`localStorage`).
+Petite liste de tâches en React avec Vite : ajouter des tâches, les cocher, les supprimer, et les retrouver après rechargement (`localStorage`).
 
 ```sh
 npm install

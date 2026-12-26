@@ -1,6 +1,6 @@
 import Tache from './Tache.jsx'
 
-function ListeTaches({ taches, onBasculer }) {
+function ListeTaches({ taches, onBasculer, onSupprimer }) {
   if (taches.length === 0) {
     return <p className="vide">Aucune tâche pour le moment.</p>
   }
@@ -8,7 +8,12 @@ function ListeTaches({ taches, onBasculer }) {
   return (
     <ul className="liste">
       {taches.map((tache) => (
-        <Tache key={tache.id} tache={tache} onBasculer={onBasculer} />
+        <Tache
+          key={tache.id}
+          tache={tache}
+          onBasculer={onBasculer}
+          onSupprimer={onSupprimer}
+        />
       ))}
     </ul>
   )
