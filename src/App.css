@@ -1,0 +1,79 @@
+.app {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.app h1 {
+  margin: 0 0 1.25rem;
+}
+
+.formulaire {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.formulaire input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #7d8a84;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+
+.formulaire button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #17694a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.formulaire button:hover {
+  background: #105239;
+}
+
+.liste {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  border-bottom: 1px solid #d5dcd8;
+}
+
+.tache {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  cursor: pointer;
+}
+
+.tache input {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: #17694a;
+}
+
+.tache span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.terminee span {
+  color: #5d6a64;
+  text-decoration: line-through;
+}
+
+.vide,
+.compteur {
+  margin: 1.25rem 0 0;
+  color: #5d6a64;
+}
