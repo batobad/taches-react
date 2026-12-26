@@ -40,13 +40,21 @@ function App() {
     )
   }
 
+  function supprimerTache(id) {
+    setTaches((precedentes) => precedentes.filter((tache) => tache.id !== id))
+  }
+
   const restantes = taches.filter((tache) => !tache.terminee).length
 
   return (
     <main className="app">
       <h1>Mes tâches</h1>
       <FormulaireTache onAjouter={ajouterTache} />
-      <ListeTaches taches={taches} onBasculer={basculerTache} />
+      <ListeTaches
+        taches={taches}
+        onBasculer={basculerTache}
+        onSupprimer={supprimerTache}
+      />
       {taches.length > 0 && (
         <p className="compteur" role="status">
           {restantes === 0

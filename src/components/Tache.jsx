@@ -1,4 +1,4 @@
-function Tache({ tache, onBasculer }) {
+function Tache({ tache, onBasculer, onSupprimer }) {
   return (
     <li>
       <label className={tache.terminee ? 'tache terminee' : 'tache'}>
@@ -9,6 +9,14 @@ function Tache({ tache, onBasculer }) {
         />
         <span>{tache.texte}</span>
       </label>
+      <button
+        type="button"
+        className="supprimer"
+        aria-label={`Supprimer ${tache.texte}`}
+        onClick={() => onSupprimer(tache.id)}
+      >
+        Supprimer
+      </button>
     </li>
   )
 }
