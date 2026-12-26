@@ -36,6 +36,32 @@
   background: #105239;
 }
 
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.filtres button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #7d8a84;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.filtres button:hover {
+  background: #e2e8e5;
+}
+
+.filtres button[aria-pressed='true'] {
+  border-color: #17694a;
+  background: #17694a;
+  color: #fff;
+}
+
 .liste {
   margin: 1.25rem 0 0;
   padding: 0;
