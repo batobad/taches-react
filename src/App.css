@@ -77,7 +77,7 @@
   text-decoration: line-through;
 }
 
-.supprimer {
+.action {
   flex-shrink: 0;
   margin-top: 0.5rem;
   padding: 0.25rem 0.5rem;
@@ -88,9 +88,25 @@
   cursor: pointer;
 }
 
+.action:hover {
+  background: #e2e8e5;
+}
+
 .supprimer:hover {
   background: #fbe9e7;
   color: #a3271b;
+}
+
+.confirmation {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.25rem;
+}
+
+.confirmer,
+.confirmer:hover {
+  background: #a3271b;
+  color: #fff;
 }
 
 .vide,
